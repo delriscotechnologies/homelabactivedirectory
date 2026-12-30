@@ -89,7 +89,7 @@
   </style>
 </head>
 <body>
-  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+  <div class="reading-progress" data-reading-progress role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
   <header>
     <h1>Active Directory Home Lab: Building a Splunk-Powered Detection Environment</h1>
@@ -119,12 +119,12 @@
     <h2>Lab Architecture Overview</h2>
     <p>This lab simulates a small enterprise environment, designed for both operational and educational purposes. The network architecture includes:</p>
     <ul>
-      <li><strong>Splunk Server (Ubuntu 24.04.3 LTS, 192.168.64.10)</strong>: Central hub for log collection, analysis, and visualization. Chosen for robust Linux support and easy VM deployment. The server receives telemetry from endpoints and provides dashboards for real-time monitoring (<a href="https://docs.splunk.com">Splunk Docs</a>).</li>
-      <li><strong>Active Directory Domain Controller (Windows Server, 192.168.64.7)</strong>: Manages users, groups, organizational units, and policies. Provides enterprise-like authentication, authorization, and auditing capabilities (<a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview">Microsoft AD Docs</a>).</li>
+      <li><strong>Splunk Server (Ubuntu 24.04.3 LTS, 192.168.64.10)</strong>: Central hub for log collection, analysis, and visualization. Chosen for robust Linux support and easy VM deployment. The server receives telemetry from endpoints and provides dashboards for real-time monitoring (<a href="https://docs.splunk.com" rel="noopener noreferrer">Splunk Docs</a>).</li>
+      <li><strong>Active Directory Domain Controller (Windows Server, 192.168.64.7)</strong>: Manages users, groups, organizational units, and policies. Provides enterprise-like authentication, authorization, and auditing capabilities (<a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" rel="noopener noreferrer">Microsoft AD Docs</a>).</li>
       <li><strong>Windows 10 Workstation (192.168.64.100)</strong>: Historical, isolated lab endpoint running Windows 10 Pro 22H2. It runs Splunk Universal Forwarder and Sysmon to forward detailed event data to Splunk.</li>
       <li><strong>Kali Linux Attacker (192.168.64.250)</strong>: Dedicated offensive machine. Executes controlled brute-force attacks using Hydra to generate realistic adversary activity, helping to test detection rules and monitoring efficacy.</li>
     </ul>
-    <p class="security-note"><strong>Lifecycle note:</strong> Windows 10 Pro 22H2 was used only for this isolated exercise. Standard support ended on October 14, 2025, so this image should not be used for a connected or production deployment without Extended Security Updates; a currently supported Windows version is preferred. See the <a href="https://learn.microsoft.com/en-us/lifecycle/announcements/windows-10-22h2-end-of-support-update">Microsoft lifecycle notice</a>.</p>
+    <p class="security-note"><strong>Lifecycle note:</strong> Windows 10 Pro 22H2 was used only for this isolated exercise. Standard support ended on October 14, 2025, so this image should not be used for a connected or production deployment without Extended Security Updates; a currently supported Windows version is preferred. See the <a href="https://learn.microsoft.com/en-us/lifecycle/announcements/windows-10-22h2-end-of-support-update" rel="noopener noreferrer">Microsoft lifecycle notice</a>.</p>
     <p>This design allows testing the full lifecycle of network events, from normal operations to malicious activity, and provides a framework for observing attacker behavior in a controlled environment.</p>
   </section>
 
@@ -143,11 +143,11 @@
     </ol>
     <p>References:</p>
     <ul>
-      <li><a href="https://docs.splunk.com/Documentation/Splunk/latest/Install/InstallonLinux">Splunk Installation Docs</a></li>
-      <li><a href="https://ubuntu.com/server/docs">Ubuntu Server Docs</a></li>
+      <li><a href="https://docs.splunk.com/Documentation/Splunk/latest/Install/InstallonLinux" rel="noopener noreferrer">Splunk Installation Docs</a></li>
+      <li><a href="https://ubuntu.com/server/docs" rel="noopener noreferrer">Ubuntu Server Docs</a></li>
     </ul>
 
-    <img class="lab-image" src="images/ubuntu.png" alt="Ubuntu Server">
+    <img class="lab-image" src="images/ubuntu.png" alt="Ubuntu Server" loading="lazy">
   </section>
 
   <section class="section">
@@ -168,7 +168,7 @@
     </ol>
     <p>References:</p>
     <ul>
-      <li><a href="https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview">Microsoft AD DS Docs</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" rel="noopener noreferrer">Microsoft AD DS Docs</a></li>
     </ul>
   </section>
 
@@ -182,15 +182,15 @@
       <li>Verified successful log ingestion in Splunk and confirmed event correlation with Active Directory events.</li>
     </ol>
 
-    <img class="lab-image" src="images/win10.png" alt="Windows 10 Workstation">
+    <img class="lab-image" src="images/win10.png" alt="Windows 10 Workstation" loading="lazy">
   </section>
 
   <section class="section">
     <h2>Sysmon Installation and Modular Configuration</h2>
     <p>Sysmon enhances Windows Event Logs by providing detailed, structured, and actionable telemetry:</p>
     <ol>
-      <li>Downloaded Sysmon from Microsoft Sysinternals (<a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">Sysmon Docs</a>).</li>
-      <li>Obtained Olaf Hartong’s Modular Sysmon configuration for filtered and meaningful events (<a href="https://github.com/olafhartong/sysmon-modular">Sysmon Modular</a>).</li>
+      <li>Downloaded Sysmon from Microsoft Sysinternals (<a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon" rel="noopener noreferrer">Sysmon Docs</a>).</li>
+      <li>Obtained Olaf Hartong’s Modular Sysmon configuration for filtered and meaningful events (<a href="https://github.com/olafhartong/sysmon-modular" rel="noopener noreferrer">Sysmon Modular</a>).</li>
       <li>Installed Sysmon using:
         <pre>.\sysmon64.exe -i ..\sysmonconfig.xml</pre>
       </li>
@@ -198,7 +198,7 @@
       <li>Verified log forwarding to Splunk, enabling correlation with domain controller and endpoint activity.</li>
     </ol>
 
-    <img class="lab-image" src="images/splunkcito.png" alt="Splunk Screenshots">
+    <img class="lab-image" src="images/splunkcito.png" alt="Splunk Screenshots" loading="lazy">
   </section>
 
   <section class="section">
@@ -215,11 +215,11 @@
     </ol>
     <p>References:</p>
     <ul>
-      <li><a href="https://www.kali.org/tools/hydra/">Hydra Tool Docs</a></li>
-      <li><a href="https://www.offensive-security.com/kali-linux-nethunter-tools/">Kali Linux Offensive Tools</a></li>
+      <li><a href="https://www.kali.org/tools/hydra/" rel="noopener noreferrer">Hydra Tool Docs</a></li>
+      <li><a href="https://www.offensive-security.com/kali-linux-nethunter-tools/" rel="noopener noreferrer">Kali Linux Offensive Tools</a></li>
     </ul>
 
-    <img class="lab-image" src="images/kali.png" alt="Kali Linux Attacker">
+    <img class="lab-image" src="images/kali.png" alt="Kali Linux Attacker" loading="lazy">
   </section>
 
   <section class="section">
@@ -236,10 +236,10 @@
     <p>5. Build dashboards and alerts for abnormal behavior, including repeated failed logins, lateral movement, and suspicious process execution.</p>
     <p>References:</p>
     <ul>
-      <li><a href="https://docs.splunk.com/Documentation/Splunk/latest/SearchTutorial/WelcometotheSearchTutorial">Splunk Search Tutorial</a></li>
+      <li><a href="https://docs.splunk.com/Documentation/Splunk/latest/SearchTutorial/WelcometotheSearchTutorial" rel="noopener noreferrer">Splunk Search Tutorial</a></li>
     </ul>
 
-    <img class="lab-image" src="images/splunk.png" alt="Splunk Dashboard Screenshots">
+    <img class="lab-image" src="images/splunk.png" alt="Splunk Dashboard Screenshots" loading="lazy">
   </section>
 
 <section class="section">
